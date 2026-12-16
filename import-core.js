@@ -99,6 +99,6 @@ function summarize(rows){
  return {count:rows.length,revenue,cost,knownCost:sum('cost'),knownCosts,profit,margin:profit===null||revenue===0?null:profit/revenue,orders,customers:completeCustomers?customers.size:null,quantity:rows.some(r=>r.quantity!==null)?sum('quantity'):null,ticket:orders?revenue/orders:null,average:rows.length?revenue/rows.length:null};
 }
 function group(rows,key,metric='revenue'){const map=new Map();for(const r of rows){const label=r[key]||'Sem informação';map.set(label,(map.get(label)||0)+(r[metric]??0));}return [...map].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);}
-function csv(rows){return '\ufeff'+rows.map(row=>row.map(v=>{let s=String(v??'');if(/^[=+@\-\t\r]/.test(s)&&!/^[-+]?\d+(?:[.,]\d+)?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}).join(';')).join('\r\n');}
+function csv(rows){return '\ufeff'+rows.map(row=>row.map(v=>{let s=String(v??'');if(/^(?:[\t\r\n]|\s*[=+@\-])/.test(s)&&!/^[-+]?\d+(?:[.,]\d+)?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}).join(';')).join('\r\n');}
 const api={fields,suggest,parseNumber,parseDate,parseCSV,prepare,convert,summarize,group,csv,MAX_ROWS,MAX_COLUMNS,MAX_CELLS};root.ImportCore=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
